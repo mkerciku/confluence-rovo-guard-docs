@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Security Disclosure — Confluence AI/Rovo Readiness &amp; Stale-Doc Guard</title>
+  <link rel="icon" type="image/png" href="app-icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="app-icon-512.png" alt="Confluence Rovo Guard Icon" />
+        <div>
+          <p class="brand-title">Confluence AI/Rovo Readiness Guard</p>
+          <p class="brand-sub">Runs on Atlassian &middot; Zero External Egress</p>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a class="active" href="support.html">Support &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <h1>Support &amp; Security Disclosure</h1>
+      <div class="callout">
+        <strong>Direct Support &amp; Security Email:</strong>
+        <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a>
+      </div>
+
+      <h2>1. Support Channels</h2>
+      <p>
+        We provide support for installation, Paid-via-Atlassian licensing, space policy configuration, Rovo Guard Auditor usage,
+        and bug reports via <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a>.
+      </p>
+      <p>When submitting a support request, please include:</p>
+      <ol>
+        <li>Your Confluence Cloud site URL, license tier, and approximate space size (number of pages).</li>
+        <li>The feature involved (Space Dashboard, Page Byline, Scheduled Scan, Rovo Guard Auditor, or CSV/JSON Export).</li>
+        <li>Steps to reproduce and any non-sensitive error message shown in the UI.</li>
+        <li><strong>Do NOT include raw credentials, API keys, or confidential Confluence page content</strong> in support emails.</li>
+      </ol>
+
+      <h2>2. Support Hours &amp; Response SLAs</h2>
+      <p>Support operates <strong>Monday&ndash;Friday, 09:00&ndash;18:00 CET/CEST</strong> (excluding public holidays):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Definition</th>
+            <th>Initial Response Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P1 &mdash; Critical / Security</strong></td>
+            <td>Confirmed security vulnerability, data-redaction defect, or complete app outage across spaces.</td>
+            <td>Within <strong>4 business hours</strong> (best-effort 24h on weekends)</td>
+          </tr>
+          <tr>
+            <td><strong>P2 &mdash; High</strong></td>
+            <td>Core workflow degraded (e.g., Space Dashboard failing to load or scan stuck) without workaround.</td>
+            <td>Within <strong>1 business day</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P3 &mdash; Normal</strong></td>
+            <td>General bug, false-positive/false-negative scanner rule report, or configuration question.</td>
+            <td>Within <strong>2 business days</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P4 &mdash; Feature Request</strong></td>
+            <td>New secret pattern request, policy template idea, or UX enhancement.</td>
+            <td>Within <strong>5 business days</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Security Vulnerability Disclosure</h2>
+      <ul>
+        <li><strong>Security Contact:</strong> <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a> (prefix subject with <code>[SECURITY]</code>).</li>
+        <li>Please provide a clear description of the vulnerability, affected component/rule, and minimal reproduction steps using <strong>synthetic test values only</strong>.</li>
+        <li>We will acknowledge receipt within <strong>24 hours</strong>, keep you updated on remediation progress, and credit responsible researchers (with permission) once a fix is deployed.</li>
+      </ul>
+
+      <h2>4. Data Deletion &amp; Tenant Offboarding Instructions</h2>
+      <p>
+        Because <strong>Confluence AI/Rovo Readiness &amp; Stale-Doc Guard</strong> is a
+        <strong>100% Runs on Atlassian (Zero External Egress)</strong> Forge app, the vendor never stores customer data
+        outside your Atlassian Cloud tenant. To delete all app-managed data immediately:
+      </p>
+      <ol>
+        <li><strong>Remove App-Managed Storage (Forge KVS):</strong> Go to <em>Confluence Administration &rarr; Apps &rarr; Manage apps</em>, locate <strong>Confluence Rovo Guard</strong>, and click <strong>Uninstall</strong>. Atlassian Forge automatically removes the installation's Forge Key-Value Store (<code>@forge/kvs</code>) records upon uninstallation.</li>
+        <li><strong>Optional Cleanup of Confluence-Native Labels / Content Properties:</strong> Standardized labels applied by authorized editors (<code>rovo-verified</code>, <code>needs-review</code>, <code>ai-excluded</code>) and review comments are native Confluence data under your site admin's control. Page recertification properties use key <code>rovo-guard-certification</code>.</li>
+        <li><strong>Need Assistance?</strong> Email <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a> with your Confluence Cloud site URL for cleanup guidance or SOC 2 / ISO 27001 security documentation.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 Confluence AI/Rovo Readiness &amp; Stale-Doc Guard &middot;
+    <a href="index.html">Overview</a> &middot;
+    <a href="privacy-policy.html">Privacy Policy</a> &middot;
+    <a href="terms-of-service.html">Terms of Service</a>
+  </footer>
+</body>
+</html>

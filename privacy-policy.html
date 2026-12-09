@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Confluence AI/Rovo Readiness &amp; Stale-Doc Guard</title>
+  <link rel="icon" type="image/png" href="app-icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="app-icon-512.png" alt="Confluence Rovo Guard Icon" />
+        <div>
+          <p class="brand-title">Confluence AI/Rovo Readiness Guard</p>
+          <p class="brand-sub">Runs on Atlassian &middot; Zero External Egress</p>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a class="active" href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="support.html">Support &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <div class="badge-row">
+        <span class="badge badge-green">Runs on Atlassian</span>
+        <span class="badge badge-blue">Zero External Egress</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        <strong>Effective Date:</strong> December 9, 2026 &middot;
+        <strong>Last Updated:</strong> December 9, 2026 &middot;
+        <strong>Privacy &amp; Security Contact:</strong> <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a>
+      </p>
+
+      <h2>1. Core Privacy Commitment</h2>
+      <p>
+        Confluence AI/Rovo Readiness &amp; Stale-Doc Guard ("the App") is built <strong>100% on Atlassian Forge</strong>
+        with <strong>zero external egress</strong>. Customer Confluence content, user identifiers, policies, scan results,
+        and audit records <strong>never leave Atlassian Cloud</strong>.
+      </p>
+      <ul>
+        <li><strong>No external servers:</strong> All backend compute runs exclusively inside Atlassian-hosted Forge Functions, Scheduled Triggers, Async Queue Consumers, and Rovo Agent Actions.</li>
+        <li><strong>No external databases or third-party subprocessors:</strong> All application state is persisted solely inside Atlassian-managed Forge Key-Value Store (<code>@forge/kvs</code>) and Confluence Content Properties.</li>
+        <li><strong>No external LLM / AI API transmission:</strong> All ADF parsing, staleness evaluation, scoring, and secret/PII detection are 100% deterministic TypeScript executed inside Forge. When customers invoke the optional built-in <strong>Rovo Guard Auditor</strong> (<code>rovo:agent</code>), all execution stays inside Atlassian's native Rovo and Forge platform boundary.</li>
+        <li><strong>Zero external network domains:</strong> <code>manifest.yml</code> declares strictly <strong>zero <code>permissions.external</code></strong> entries (no external fetch, client, scripts, images, fonts, or analytics beacons).</li>
+      </ul>
+
+      <h2>2. Data Processed Inside Your Atlassian Tenant</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Purpose</th>
+            <th>Storage Location</th>
+            <th>Raw Content Persisted?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Confluence page bodies (ADF JSON)</strong></td>
+            <td>Parsed in memory during scans to compute word count, headings, links, Jira keys, and deterministic secret/PII checks.</td>
+            <td>In-memory only during Forge invocation</td>
+            <td><strong>No</strong> &mdash; full page bodies are never stored in Forge KVS.</td>
+          </tr>
+          <tr>
+            <td><strong>Secret &amp; PII findings</strong></td>
+            <td>Alert space admins and page owners to credential or PII exposure risks.</td>
+            <td>Forge KVS (<code>@forge/kvs</code>)</td>
+            <td><strong>Strictly NO.</strong> Only rule ID, category, severity, 1-based line number, redacted match preview (e.g., <code>AKIA****1234</code>), and redacted snippet are persisted. Raw secrets and raw PII digits are never stored, logged, or exported.</td>
+          </tr>
+          <tr>
+            <td><strong>Page metadata &amp; readiness scores</strong></td>
+            <td>Page ID, space key, title, URL, last modified date, labels, owner account ID / status, readiness score (0&ndash;100), and Green/Amber/Red band.</td>
+            <td>Forge KVS (<code>@forge/kvs</code>)</td>
+            <td>Metadata &amp; scores only.</td>
+          </tr>
+          <tr>
+            <td><strong>Recertification records</strong></td>
+            <td>Tracks who certified a page (<code>verifiedBy</code>, <code>verifiedAt</code>, <code>nextReviewAt</code>, optional note).</td>
+            <td>Confluence Content Properties &amp; Forge KVS</td>
+            <td>Governance metadata only.</td>
+          </tr>
+          <tr>
+            <td><strong>Space policies &amp; scan watermarks</strong></td>
+            <td>Stores space thresholds, TTL templates, incremental <code>lastModified</code> cursors, and audit logs.</td>
+            <td>Forge KVS (<code>@forge/kvs</code>)</td>
+            <td>Configuration &amp; audit events only.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Data Residency &amp; Isolation</h2>
+      <ul>
+        <li>Data residency automatically follows the host Confluence Cloud site's Atlassian Data Residency configuration.</li>
+        <li>Tenant isolation is enforced natively by Atlassian Forge per installation (<code>installationContext</code>), ensuring zero cross-tenant data mixing.</li>
+      </ul>
+
+      <h2>4. Subprocessors &amp; Third-Party Sharing</h2>
+      <ul>
+        <li><strong>Subprocessors:</strong> None beyond <strong>Atlassian Pty Ltd / Atlassian, Inc.</strong> (the host Forge and Confluence Cloud platform).</li>
+        <li><strong>Selling or sharing data:</strong> We never sell, rent, export, or transfer customer data to any third party.</li>
+        <li><strong>Telemetry / tracking:</strong> The App contains zero third-party analytics SDKs, cookies, or outbound tracking requests.</li>
+      </ul>
+
+      <h2>5. Permissions Requested (Least Privilege &amp; User-Scoped RBAC)</h2>
+      <p>The App requests only <code>storage:app</code> plus 11 minimal Confluence Cloud granular scopes:</p>
+      <ul>
+        <li><code>read:space:confluence</code>, <code>read:page:confluence</code>, <code>write:page:confluence</code></li>
+        <li><code>read:content-details:confluence</code>, <code>read:content.metadata:confluence</code></li>
+        <li><code>read:content.property:confluence</code>, <code>write:content.property:confluence</code></li>
+        <li><code>read:label:confluence</code>, <code>write:label:confluence</code></li>
+        <li><code>write:comment:confluence</code>, <code>read:user:confluence</code></li>
+      </ul>
+      <p>
+        All user-initiated mutations (archiving, applying labels, posting review comments, recertifying pages, and modifying space policies)
+        execute strictly under the calling user's own Confluence permissions (<code>api.asUser()</code>) and server-verified Atlassian
+        account ID (<code>req.context.accountId</code>) so read-only viewers cannot escalate privileges. No Jira scopes or external egress permissions are requested.
+      </p>
+
+      <h2>6. Data Retention &amp; Immediate Deletion</h2>
+      <ul>
+        <li><strong>Active installation:</strong> Scan records, policies, and audit entries remain inside your tenant's Forge KVS and Confluence Content Properties until updated, overwritten by rescanning, or deleted.</li>
+        <li><strong>Uninstallation:</strong> Uninstalling the App from your Confluence Cloud site triggers Atlassian's Forge app uninstall storage lifecycle, removing app-managed Forge KVS data for that installation.</li>
+        <li><strong>Deletion requests:</strong> Because the vendor never possesses or accesses customer tenant data outside Atlassian Cloud, Confluence site administrators have immediate, full control over retention and deletion by uninstalling the App or clearing content properties directly in Confluence.</li>
+      </ul>
+
+      <h2>7. Security &amp; Privacy Contact</h2>
+      <p>
+        For privacy questions or security vulnerability reports, email
+        <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a> or review our
+        <a href="support.html">Support &amp; Security Disclosure</a> guidelines.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 Confluence AI/Rovo Readiness &amp; Stale-Doc Guard &middot;
+    <a href="index.html">Overview</a> &middot;
+    <a href="terms-of-service.html">Terms of Service</a> &middot;
+    <a href="support.html">Support</a>
+  </footer>
+</body>
+</html>

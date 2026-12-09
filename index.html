@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confluence AI/Rovo Readiness &amp; Stale-Doc Guard — Documentation &amp; Trust Hub</title>
+  <link rel="icon" type="image/png" href="app-icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="app-icon-512.png" alt="Confluence Rovo Guard Icon" />
+        <div>
+          <p class="brand-title">Confluence AI/Rovo Readiness Guard</p>
+          <p class="brand-sub">Runs on Atlassian &middot; Zero External Egress</p>
+        </div>
+      </a>
+      <nav>
+        <a class="active" href="index.html">Overview</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="support.html">Support &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="badge-row">
+        <span class="badge badge-green">Runs on Atlassian</span>
+        <span class="badge badge-blue">Zero External Egress</span>
+        <span class="badge badge-blue">Forge Native UI Kit 2</span>
+        <span class="badge badge-blue">Built-In Rovo Agent</span>
+      </div>
+      <h1>Prepare Confluence Cloud for Atlassian Rovo — Without Data Ever Leaving Atlassian</h1>
+      <p>
+        <strong>Confluence AI/Rovo Readiness &amp; Stale-Doc Guard</strong> audits Confluence Cloud spaces for
+        <strong>AI readiness</strong>, <strong>stale or unowned pages</strong>, and <strong>leaked credentials or PII</strong>.
+        Built 100% on Atlassian Forge with zero external servers, zero third-party LLM calls, and strictly redacted findings,
+        your documentation never leaves your Atlassian Cloud perimeter.
+      </p>
+
+      <div class="grid">
+        <div class="feature-box">
+          <h3>AI Readiness Score (0–100)</h3>
+          <p>Deterministic Green / Amber / Red scoring across freshness, owner health, secret/PII hygiene, and document structure.</p>
+        </div>
+        <div class="feature-box">
+          <h3>26+ Secret &amp; PII Rules (Redacted)</h3>
+          <p>Detects AWS, GitHub, Stripe, OpenAI, Anthropic, Slack, PEM keys, DB URIs, IBANs, SSNs, and Luhn cards — storing only masked previews.</p>
+        </div>
+        <div class="feature-box">
+          <h3>User-Scoped RBAC &amp; Bulk Cleanup</h3>
+          <p>Apply <code>rovo-verified</code> / <code>needs-review</code> / <code>ai-excluded</code> labels, archive obsolete pages, notify owners, and recertify pages via <code>asUser()</code> permissions.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Built-In Rovo Guard Auditor</h3>
+          <p>Ask Rovo Agent directly: <em>"Which pages have expired certifications?"</em> or <em>"List pages with secret or PII risks"</em> with zero raw-secret exposure.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Incremental Watermark Scanning</h3>
+          <p>Scheduled daily scans and async Forge queues scan only pages updated since the last CQL <code>lastModified</code> watermark across global spaces.</p>
+        </div>
+        <div class="feature-box">
+          <h3>SOC 2 / ISO 27001 Exports</h3>
+          <p>Generate full, non-truncated, copyable CSV (OWASP formula-safe) and JSON compliance posture reports with recertification audit history.</p>
+        </div>
+      </div>
+
+      <h2>Quick Links for Security &amp; Marketplace Reviewers</h2>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy (Zero-Egress / Runs on Atlassian)</a></li>
+        <li><a href="terms-of-service.html">Terms of Service (EULA)</a></li>
+        <li><a href="support.html">Support Channels, Response SLAs &amp; Data Deletion Guide</a></li>
+        <li><strong>Contact Support &amp; Security:</strong> <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Confluence AI/Rovo Readiness &amp; Stale-Doc Guard &middot;
+    <a href="privacy-policy.html">Privacy Policy</a> &middot;
+    <a href="terms-of-service.html">Terms of Service</a> &middot;
+    <a href="support.html">Support</a>
+  </footer>
+</body>
+</html>
