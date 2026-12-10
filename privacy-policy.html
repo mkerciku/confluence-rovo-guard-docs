@@ -31,11 +31,13 @@
       <div class="badge-row">
         <span class="badge badge-green">Runs on Atlassian</span>
         <span class="badge badge-blue">Zero External Egress</span>
+        <span class="badge badge-blue">GDPR Personal Data API</span>
       </div>
       <h1>Privacy Policy</h1>
       <p class="meta">
         <strong>Effective Date:</strong> December 9, 2026 &middot;
-        <strong>Last Updated:</strong> December 9, 2026 &middot;
+        <strong>Last Updated:</strong> December 10, 2026 &middot;
+        <strong>Atlassian Personal Data Declaration:</strong> Yes (Atlassian-hosted Forge KVS &amp; Confluence Content Properties only) &middot;
         <strong>Privacy &amp; Security Contact:</strong> <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a>
       </p>
 
@@ -77,21 +79,21 @@
           </tr>
           <tr>
             <td><strong>Page metadata &amp; readiness scores</strong></td>
-            <td>Page ID, space key, title, URL, last modified date, labels, owner account ID / status, readiness score (0&ndash;100), and Green/Amber/Red band.</td>
+            <td>Page ID, space key, title, URL, last modified date, labels, owner <code>accountId</code> / display name / status, readiness score (0&ndash;100), and Green/Amber/Red band.</td>
             <td>Forge KVS (<code>@forge/kvs</code>)</td>
-            <td>Metadata &amp; scores only.</td>
+            <td>Metadata &amp; scores only (account identifiers &amp; display names synchronized daily via Atlassian's Personal Data Reporting API).</td>
           </tr>
           <tr>
             <td><strong>Recertification records</strong></td>
-            <td>Tracks who certified a page (<code>verifiedBy</code>, <code>verifiedAt</code>, <code>nextReviewAt</code>, optional note).</td>
+            <td>Tracks who certified a page (<code>verifiedBy</code> <code>accountId</code>, <code>verifiedByName</code>, <code>verifiedAt</code>, <code>nextReviewAt</code>, optional note).</td>
             <td>Confluence Content Properties &amp; Forge KVS</td>
-            <td>Governance metadata only.</td>
+            <td>Governance metadata only (erased/anonymized automatically when Atlassian reports an account closed).</td>
           </tr>
           <tr>
-            <td><strong>Space policies &amp; scan watermarks</strong></td>
-            <td>Stores space thresholds, TTL templates, incremental <code>lastModified</code> cursors, and audit logs.</td>
+            <td><strong>Space policies, audit logs &amp; scan watermarks</strong></td>
+            <td>Stores space thresholds, TTL templates, policy updater <code>accountId</code>, incremental <code>lastModified</code> cursors, and audit logs (<code>actorAccountId</code>, <code>actorDisplayName</code>).</td>
             <td>Forge KVS (<code>@forge/kvs</code>)</td>
-            <td>Configuration &amp; audit events only.</td>
+            <td>Configuration &amp; audit events only (automatically anonymized or refreshed on account closure/profile update).</td>
           </tr>
         </tbody>
       </table>
@@ -124,11 +126,18 @@
         account ID (<code>req.context.accountId</code>) so read-only viewers cannot escalate privileges. No Jira scopes or external egress permissions are requested.
       </p>
 
-      <h2>6. Data Retention &amp; Immediate Deletion</h2>
+      <h2>6. Data Retention, GDPR Personal Data Reporting &amp; Immediate Deletion</h2>
       <ul>
-        <li><strong>Active installation:</strong> Scan records, policies, and audit entries remain inside your tenant's Forge KVS and Confluence Content Properties until updated, overwritten by rescanning, or deleted.</li>
+        <li>
+          <strong>Personal Data Storage &amp; Atlassian Personal Data Reporting API (GDPR):</strong> Because scan records, recertification metadata, space policies, and audit logs persist Atlassian <code>accountId</code> values and user display names inside Atlassian-hosted Forge KVS for more than 24 hours, the App declares <strong>"Yes"</strong> for personal data storage in the Atlassian Developer Console and integrates with Atlassian's native <strong>Personal Data Reporting API</strong> (<code>@forge/api</code> <code>privacy.reportPersonalData</code>, batched at &le; 90 accounts per request with zero external egress) on every daily scheduled trigger:
+          <ul>
+            <li><strong>Closed / Erased Accounts (<code>status: "closed"</code>):</strong> Automatically and permanently anonymizes the closed <code>accountId</code> (<code>deleted-user</code>) and removes/replaces cached display names (<code>Former User</code>) across all stored scan records, certifications, space policies, and audit logs in Forge KVS.</li>
+            <li><strong>Updated Profiles (<code>status: "updated"</code>):</strong> Automatically clears cached display names (<code>ownerDisplayName</code>, <code>verifiedByName</code>, <code>actorDisplayName</code>) in Forge KVS so stale or restricted profile text is never retained.</li>
+          </ul>
+        </li>
+        <li><strong>Active installation:</strong> Scan records, policies, and audit entries remain inside your tenant's Forge KVS and Confluence Content Properties until updated, overwritten by rescanning, anonymized via the daily Personal Data Reporting API sync, or deleted.</li>
         <li><strong>Uninstallation:</strong> Uninstalling the App from your Confluence Cloud site triggers Atlassian's Forge app uninstall storage lifecycle, removing app-managed Forge KVS data for that installation.</li>
-        <li><strong>Deletion requests:</strong> Because the vendor never possesses or accesses customer tenant data outside Atlassian Cloud, Confluence site administrators have immediate, full control over retention and deletion by uninstalling the App or clearing content properties directly in Confluence.</li>
+        <li><strong>Deletion requests:</strong> Because the vendor never possesses or accesses customer tenant data outside Atlassian Cloud, individual account erasures are handled automatically via Atlassian's Personal Data Reporting API, and Confluence site administrators have immediate, full control over tenant-wide deletion by uninstalling the App or clearing content properties directly in Confluence.</li>
       </ul>
 
       <h2>7. Security &amp; Privacy Contact</h2>
