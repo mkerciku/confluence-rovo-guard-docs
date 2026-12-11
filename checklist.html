@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confluence Rovo Rollout Readiness Checklist — AI Readiness, Stale Docs &amp; Secret Guard</title>
+  <meta
+    name="description"
+    content="Free interactive 12-point Confluence Rovo Rollout Readiness Checklist for Confluence Admins, Engineering Managers, and CISOs. Score your space hygiene, uncover secret/PII gaps, and export a Markdown report for your team."
+  />
+  <meta property="og:title" content="Confluence Rovo Rollout Readiness Checklist (Free Interactive Tool)" />
+  <meta
+    property="og:description"
+    content="Assess secrets &amp; PII hygiene, stale documentation, ownership, and SOC 2 audit readiness before enabling Atlassian Rovo on Confluence Cloud."
+  />
+  <link rel="icon" type="image/png" href="app-icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="app-icon-512.png" alt="AI Readiness, Stale Docs &amp; Secret Guard App Icon" />
+        <div>
+          <p class="brand-title">AI Readiness, Stale Docs &amp; Secret Guard</p>
+          <p class="brand-sub">for Confluence Cloud &middot; Runs on Atlassian &middot; Zero External Egress</p>
+        </div>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="checklist.html">Rovo Checklist</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="support.html">Support &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wide">
+    <section class="hero" style="padding:30px 32px 26px;margin-bottom:24px;">
+      <div class="badge-row">
+        <span class="badge badge-green">Free Interactive Tool</span>
+        <span class="badge badge-blue">100% Local in Your Browser</span>
+        <span class="badge badge-purple">Bookmark &amp; Share With Your Team</span>
+      </div>
+      <h1 style="font-size:2rem;margin-bottom:10px;">Confluence Rovo Rollout Readiness Checklist</h1>
+      <p class="hero-lead" style="margin-bottom:0;font-size:1rem;">
+        Before enabling <strong>Atlassian Rovo</strong> or AI search across Confluence Cloud spaces, check these 12 high-impact
+        controls across <strong>Secrets &amp; PII Hygiene</strong>, <strong>Freshness</strong>, <strong>Ownership</strong>, and
+        <strong>Audit Governance</strong>. Your progress saves automatically in your browser (zero data leaves your device) and exports as a clean Markdown report for your team or CISO.
+      </p>
+    </section>
+
+    <div class="checklist-layout">
+      <!-- Left: 4 Categories x 3 Checks = 12 Checks -->
+      <div id="checklist-container">
+        <!-- Category 1: Secrets & PII Hygiene -->
+        <section class="checklist-category" aria-labelledby="cat-secrets">
+          <div class="category-head">
+            <h2 id="cat-secrets">1. Secrets &amp; PII Hygiene</h2>
+            <span class="badge badge-red">30 pts &middot; Critical Priority</span>
+          </div>
+
+          <label class="check-item" data-id="sec-cloud-keys">
+            <input type="checkbox" data-check="sec-cloud-keys" />
+            <div>
+              <div class="check-item-title">
+                Audited runbooks &amp; code blocks for leaked cloud &amp; API keys
+                <span class="badge badge-red">10 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Scanned engineering spaces for exposed AWS keys, GitHub/GitLab PATs, Stripe/OpenAI/Anthropic keys, Slack tokens, and PEM private keys that Rovo could cite in AI answers.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="sec-pii-finance">
+            <input type="checkbox" data-check="sec-pii-finance" />
+            <div>
+              <div class="check-item-title">
+                Scanned HR, Finance &amp; Ops spaces for regulated PII &amp; DB credentials
+                <span class="badge badge-red">10 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Checked tables and legacy notes for unmasked IBANs, US SSNs, payment card numbers, and database connection URIs containing embedded passwords.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="sec-redaction-rotation">
+            <input type="checkbox" data-check="sec-redaction-rotation" />
+            <div>
+              <div class="check-item-title">
+                Established credential rotation &amp; redacted-only reporting workflow
+                <span class="badge badge-red">10 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Confirmed that security audit reports mask matched secrets (e.g., <code>AKIA****L3TZ</code>) rather than copying raw keys into tickets, emails, or external spreadsheets.
+              </div>
+            </div>
+          </label>
+        </section>
+
+        <!-- Category 2: Freshness & Content Lifecycle -->
+        <section class="checklist-category" aria-labelledby="cat-freshness">
+          <div class="category-head">
+            <h2 id="cat-freshness">2. Freshness &amp; Content Lifecycle</h2>
+            <span class="badge badge-amber">24 pts</span>
+          </div>
+
+          <label class="check-item" data-id="fresh-thresholds">
+            <input type="checkbox" data-check="fresh-thresholds" />
+            <div>
+              <div class="check-item-title">
+                Defined space-specific staleness thresholds
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Set tailored freshness windows per space type (e.g., 90 days for Engineering Runbooks, 180 days for HR Policies, 60 days for Meeting Notes) instead of one-size-fits-all rules.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="fresh-archive-stubs">
+            <input type="checkbox" data-check="fresh-archive-stubs" />
+            <div>
+              <div class="check-item-title">
+                Archived abandoned drafts, empty stubs &amp; superseded migration pages
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Cleared &ldquo;TBD&rdquo; placeholder RFCs and outdated Data Center &rarr; Cloud duplicates so AI search doesn&rsquo;t retrieve obsolete procedures alongside current ones.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="fresh-ai-excluded">
+            <input type="checkbox" data-check="fresh-ai-excluded" />
+            <div>
+              <div class="check-item-title">
+                Applied standardized AI exclusion labels to scratchpads &amp; historical logs
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Tagged non-authoritative historical notes and deprecated playbooks consistently (e.g., <code>ai-excluded</code>) while preserving them for human reference.
+              </div>
+            </div>
+          </label>
+        </section>
+
+        <!-- Category 3: Ownership & Recertification -->
+        <section class="checklist-category" aria-labelledby="cat-ownership">
+          <div class="category-head">
+            <h2 id="cat-ownership">3. Ownership &amp; Recertification</h2>
+            <span class="badge badge-blue">24 pts</span>
+          </div>
+
+          <label class="check-item" data-id="own-deactivated">
+            <input type="checkbox" data-check="own-deactivated" />
+            <div>
+              <div class="check-item-title">
+                Reassigned pages owned by departed, deactivated, or missing users
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Identified high-impact documentation whose original authors left the company and assigned active team owners accountable for accuracy.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="own-recert-cadence">
+            <input type="checkbox" data-check="own-recert-cadence" />
+            <div>
+              <div class="check-item-title">
+                Implemented lightweight page recertification with expiry TTLs
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Enabled editors to stamp verified pages (<code>rovo-verified</code> + next review date) right on the Confluence page so evergreen policies stay trustworthy without fake edits.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="own-links-duplicates">
+            <input type="checkbox" data-check="own-links-duplicates" />
+            <div>
+              <div class="check-item-title">
+                Cleaned up duplicate page titles, broken links &amp; ancient Jira mentions
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Resolved conflicting duplicate titles within the same space (e.g., two &ldquo;Onboarding Guide&rdquo; pages), dead localhost links, and stale ticket references.
+              </div>
+            </div>
+          </label>
+        </section>
+
+        <!-- Category 4: Governance & Audit Readiness -->
+        <section class="checklist-category" aria-labelledby="cat-governance">
+          <div class="category-head">
+            <h2 id="cat-governance">4. Governance &amp; Audit Readiness</h2>
+            <span class="badge badge-green">22 pts</span>
+          </div>
+
+          <label class="check-item" data-id="gov-rbac">
+            <input type="checkbox" data-check="gov-rbac" />
+            <div>
+              <div class="check-item-title">
+                Verified least-privilege RBAC for cleanup &amp; policy management
+                <span class="badge badge-blue">7 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Ensured read-only Confluence viewers cannot archive pages, apply governance labels, or alter space policies &mdash; all mutations enforce calling-user permissions.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="gov-zero-egress">
+            <input type="checkbox" data-check="gov-zero-egress" />
+            <div>
+              <div class="check-item-title">
+                Approved zero-egress &amp; Data Residency posture for governance tooling
+                <span class="badge badge-blue">7 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Confirmed with InfoSec/CISO that Confluence auditing tools keep page content inside Atlassian Cloud (Runs on Atlassian, zero external servers) and support GDPR account erasure.
+              </div>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="gov-audit-export">
+            <input type="checkbox" data-check="gov-audit-export" />
+            <div>
+              <div class="check-item-title">
+                Captured an exportable CSV / JSON hygiene baseline for SOC 2 &amp; ISO 27001
+                <span class="badge badge-blue">8 pts</span>
+              </div>
+              <div class="check-item-desc">
+                Generated a timestamped, auditable record of space readiness scores, recertification dates, and redacted risk counts to evidence ongoing knowledge governance.
+              </div>
+            </div>
+          </label>
+        </section>
+      </div>
+
+      <!-- Right Sticky Score Meter, Tailored Recommendations & Automation CTA -->
+      <aside class="score-sidebar" aria-label="Readiness score summary">
+        <div class="score-meter-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="section-eyebrow" style="margin:0;">Your Space Readiness Score</span>
+            <span id="score-band-badge" class="badge badge-red">High Risk</span>
+          </div>
+
+          <div class="score-big-row">
+            <div class="score-big" id="score-value">0<span style="font-size:1.1rem;font-weight:600;color:var(--neutral-500);">/100</span></div>
+            <div style="font-size:0.86rem;color:var(--neutral-700);font-weight:600;" id="checked-count">0 of 12 complete</div>
+          </div>
+
+          <div class="score-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="score-progressbar">
+            <div class="score-bar-fill" id="score-bar-fill"></div>
+          </div>
+
+          <p id="score-summary-text" style="margin:0;font-size:0.86rem;color:var(--neutral-700);">
+            Complete the 12 checks to calculate your Confluence Rovo rollout readiness score.
+          </p>
+
+          <div class="cat-progress-list">
+            <div class="cat-pill"><strong>Secrets &amp; PII</strong><span id="cat-count-secrets">0 / 3</span></div>
+            <div class="cat-pill"><strong>Freshness</strong><span id="cat-count-freshness">0 / 3</span></div>
+            <div class="cat-pill"><strong>Ownership</strong><span id="cat-count-ownership">0 / 3</span></div>
+            <div class="cat-pill"><strong>Governance</strong><span id="cat-count-governance">0 / 3</span></div>
+          </div>
+
+          <div class="checklist-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy-md">
+              Copy Markdown Report for Team / CISO
+            </button>
+            <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+            <div class="checklist-actions-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-check-all">Check All</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-box">
+          <h3 id="rec-heading">Priority Next Actions</h3>
+          <ul class="rec-list" id="rec-list"></ul>
+        </div>
+
+        <div class="card" style="padding:20px;margin-bottom:0;background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%);border-color:#b3d4ff;">
+          <div class="badge-row" style="margin-bottom:10px;">
+            <span class="badge badge-green">Runs on Atlassian</span>
+            <span class="badge badge-blue">Free &le; 10 Users</span>
+          </div>
+          <h3 style="margin:0 0 6px;font-size:1rem;">Automate All 12 Checks Continuously Inside Confluence</h3>
+          <p style="margin:0 0 14px;font-size:0.86rem;">
+            <strong>AI Readiness, Stale Docs &amp; Secret Guard for Confluence</strong> scores every page automatically, catches 26+ secret &amp; PII types with zero external egress, and exports audit-ready CSV/JSON reports.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a
+              class="btn btn-primary btn-sm"
+              href="mailto:mariuskercikus@gmail.com?subject=Early%20Access%20-%20AI%20Readiness%20%26%20Secret%20Guard%20for%20Confluence&amp;body=Hi%2C%0A%0AI%20just%20ran%20the%20Confluence%20Rovo%20Rollout%20Readiness%20Checklist%20and%20would%20love%20the%20direct%20Forge%20beta%20install%20link.%0A"
+            >
+              Request Free Early Access Link
+            </a>
+            <a class="btn btn-secondary btn-sm" href="index.html">
+              See Product Screenshots &amp; Pricing
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 AI Readiness, Stale Docs &amp; Secret Guard for Confluence &middot;
+    <a href="index.html">Overview</a> &middot;
+    <a href="privacy-policy.html">Privacy Policy</a> &middot;
+    <a href="terms-of-service.html">Terms of Service</a> &middot;
+    <a href="support.html">Support &amp; Security</a> &middot;
+    <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'rovo_guard_readiness_checklist_v1';
+
+      const ITEMS = [
+        {
+          id: 'sec-cloud-keys',
+          category: 'secrets',
+          categoryLabel: 'Secrets & PII Hygiene',
+          points: 10,
+          priority: 'P0',
+          title: 'Audited runbooks & code blocks for leaked cloud & API keys',
+          action: 'Run a deterministic secret scan across Engineering/DevOps spaces and rotate any exposed AWS, GitHub, Stripe, OpenAI, Slack, or PEM keys before turning on Rovo.',
+        },
+        {
+          id: 'sec-pii-finance',
+          category: 'secrets',
+          categoryLabel: 'Secrets & PII Hygiene',
+          points: 10,
+          priority: 'P0',
+          title: 'Scanned HR, Finance & Ops spaces for regulated PII & DB credentials',
+          action: 'Scan HR and Finance pages for unmasked IBANs, SSNs, payment cards, and database credential URIs, then remove or restrict sensitive pages.',
+        },
+        {
+          id: 'sec-redaction-rotation',
+          category: 'secrets',
+          categoryLabel: 'Secrets & PII Hygiene',
+          points: 10,
+          priority: 'P0',
+          title: 'Established credential rotation & redacted-only reporting workflow',
+          action: 'Ensure every finding tracker records only masked previews (e.g., AKIA****L3TZ) and line numbers — never raw secrets.',
+        },
+        {
+          id: 'fresh-thresholds',
+          category: 'freshness',
+          categoryLabel: 'Freshness & Content Lifecycle',
+          points: 8,
+          priority: 'P1',
+          title: 'Defined space-specific staleness thresholds',
+          action: 'Assign per-space freshness rules (e.g., 90d Engineering Runbooks, 180d HR Policies, 60d Meeting Notes).',
+        },
+        {
+          id: 'fresh-archive-stubs',
+          category: 'freshness',
+          categoryLabel: 'Freshness & Content Lifecycle',
+          points: 8,
+          priority: 'P1',
+          title: 'Archived abandoned drafts, empty stubs & superseded migration pages',
+          action: 'Archive empty "TBD" stubs and superseded Data Center migration pages so AI retrieval surfaces authoritative docs.',
+        },
+        {
+          id: 'fresh-ai-excluded',
+          category: 'freshness',
+          categoryLabel: 'Freshness & Content Lifecycle',
+          points: 8,
+          priority: 'P1',
+          title: 'Applied standardized AI exclusion labels to scratchpads & historical logs',
+          action: 'Apply the ai-excluded label consistently to historical scratchpads and deprecated runbooks.',
+        },
+        {
+          id: 'own-deactivated',
+          category: 'ownership',
+          categoryLabel: 'Ownership & Recertification',
+          points: 8,
+          priority: 'P1',
+          title: 'Reassigned pages owned by departed, deactivated, or missing users',
+          action: 'Audit unowned pages and deactivated authors, then assign active owners or notify team leads.',
+        },
+        {
+          id: 'own-recert-cadence',
+          category: 'ownership',
+          categoryLabel: 'Ownership & Recertification',
+          points: 8,
+          priority: 'P2',
+          title: 'Implemented lightweight page recertification with expiry TTLs',
+          action: 'Introduce one-click page recertification (rovo-verified label + expiry date) for evergreen policies and critical runbooks.',
+        },
+        {
+          id: 'own-links-duplicates',
+          category: 'ownership',
+          categoryLabel: 'Ownership & Recertification',
+          points: 8,
+          priority: 'P2',
+          title: 'Cleaned up duplicate page titles, broken links & ancient Jira mentions',
+          action: 'Deduplicate conflicting titles in the same space and fix dead localhost links or obsolete Jira issue links.',
+        },
+        {
+          id: 'gov-rbac',
+          category: 'governance',
+          categoryLabel: 'Governance & Audit Readiness',
+          points: 7,
+          priority: 'P2',
+          title: 'Verified least-privilege RBAC for cleanup & policy management',
+          action: 'Confirm cleanup tooling enforces user-scoped Confluence permissions (asUser) so read-only viewers cannot archive pages or change policies.',
+        },
+        {
+          id: 'gov-zero-egress',
+          category: 'governance',
+          categoryLabel: 'Governance & Audit Readiness',
+          points: 7,
+          priority: 'P2',
+          title: 'Approved zero-egress & Data Residency posture for governance tooling',
+          action: 'Prefer Runs-on-Atlassian Forge apps with zero external egress and automated GDPR Personal Data Reporting API compliance.',
+        },
+        {
+          id: 'gov-audit-export',
+          category: 'governance',
+          categoryLabel: 'Governance & Audit Readiness',
+          points: 8,
+          priority: 'P2',
+          title: 'Captured an exportable CSV / JSON hygiene baseline for SOC 2 & ISO 27001',
+          action: 'Export a timestamped CSV/JSON readiness baseline and maintain an immutable recertification audit log.',
+        },
+      ];
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(stateMap) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateMap));
+        } catch (e) {
+          // Ignore storage quota or private-mode restriction
+        }
+      }
+
+      let checkedMap = loadState();
+
+      function computeSummary() {
+        let score = 0;
+        let checkedCount = 0;
+        const catCounts = { secrets: 0, freshness: 0, ownership: 0, governance: 0 };
+        const unchecked = [];
+
+        ITEMS.forEach(function (item) {
+          const isChecked = Boolean(checkedMap[item.id]);
+          if (isChecked) {
+            score += item.points;
+            checkedCount += 1;
+            catCounts[item.category] += 1;
+          } else {
+            unchecked.push(item);
+          }
+        });
+
+        const hasSecretGap = catCounts.secrets < 3;
+        let band = 'red';
+        let bandLabel = 'High Risk';
+        let badgeClass = 'badge badge-red';
+        let barColor = '#c9372c';
+        let summaryText = 'Critical hygiene gaps remain. Address exposed secrets/PII and stale pages before enabling Rovo broadly.';
+
+        if (score >= 80 && !hasSecretGap) {
+          band = 'green';
+          bandLabel = 'Ready for Rovo';
+          badgeClass = 'badge badge-green';
+          barColor = '#1f845a';
+          summaryText = 'Strong AI governance posture! Your Confluence spaces meet core Rovo readiness, security, and audit benchmarks.';
+        } else if (score >= 50) {
+          band = 'amber';
+          bandLabel = hasSecretGap ? 'Secret Risk · Needs Review' : 'Needs Review';
+          badgeClass = 'badge badge-amber';
+          barColor = '#cf9f02';
+          summaryText = hasSecretGap
+            ? 'Good progress, but unfinished Secrets & PII checks still pose an exposure risk in AI answers.'
+            : 'Solid foundation — complete the remaining freshness, ownership, and audit checks before org-wide Rovo rollout.';
+        }
+
+        return {
+          score: score,
+          checkedCount: checkedCount,
+          catCounts: catCounts,
+          unchecked: unchecked,
+          band: band,
+          bandLabel: bandLabel,
+          badgeClass: badgeClass,
+          barColor: barColor,
+          summaryText: summaryText,
+        };
+      }
+
+      function render() {
+        const s = computeSummary();
+
+        ITEMS.forEach(function (item) {
+          const isChecked = Boolean(checkedMap[item.id]);
+          const checkbox = document.querySelector('input[data-check="' + item.id + '"]');
+          const label = document.querySelector('.check-item[data-id="' + item.id + '"]');
+          if (checkbox) checkbox.checked = isChecked;
+          if (label) label.classList.toggle('checked', isChecked);
+        });
+
+        document.getElementById('score-value').innerHTML =
+          s.score + '<span style="font-size:1.1rem;font-weight:600;color:var(--neutral-500);">/100</span>';
+        document.getElementById('checked-count').textContent = s.checkedCount + ' of ' + ITEMS.length + ' complete';
+
+        const badgeEl = document.getElementById('score-band-badge');
+        badgeEl.className = s.badgeClass;
+        badgeEl.textContent = s.bandLabel;
+
+        const barEl = document.getElementById('score-bar-fill');
+        barEl.style.width = s.score + '%';
+        barEl.style.backgroundColor = s.barColor;
+        document.getElementById('score-progressbar').setAttribute('aria-valuenow', String(s.score));
+
+        document.getElementById('score-summary-text').textContent = s.summaryText;
+        document.getElementById('cat-count-secrets').textContent = s.catCounts.secrets + ' / 3';
+        document.getElementById('cat-count-freshness').textContent = s.catCounts.freshness + ' / 3';
+        document.getElementById('cat-count-ownership').textContent = s.catCounts.ownership + ' / 3';
+        document.getElementById('cat-count-governance').textContent = s.catCounts.governance + ' / 3';
+
+        const recHeading = document.getElementById('rec-heading');
+        const recList = document.getElementById('rec-list');
+        if (s.unchecked.length === 0) {
+          recHeading.textContent = 'All 12 Readiness Controls Verified';
+          recList.innerHTML =
+            '<li>Your team has checked every pre-rollout control. Export the Markdown report above for your CISO/SOC 2 record and automate continuous monitoring inside Confluence.</li>';
+        } else {
+          recHeading.textContent = 'Priority Next Actions (' + s.unchecked.length + ' remaining)';
+          recList.innerHTML = s.unchecked
+            .slice(0, 4)
+            .map(function (item) {
+              return (
+                '<li><strong>[' +
+                item.priority +
+                ']</strong> ' +
+                item.action +
+                '</li>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      function buildMarkdownReport() {
+        const s = computeSummary();
+        const today = new Date().toISOString().slice(0, 10);
+        const lines = [
+          '# Confluence Rovo Rollout Readiness Report',
+          '',
+          '- **Date:** ' + today,
+          '- **Readiness Score:** ' + s.score + '/100 (' + s.bandLabel + ')',
+          '- **Controls Completed:** ' + s.checkedCount + ' / ' + ITEMS.length,
+          '- **Category Breakdown:** Secrets & PII (' +
+            s.catCounts.secrets +
+            '/3) | Freshness (' +
+            s.catCounts.freshness +
+            '/3) | Ownership (' +
+            s.catCounts.ownership +
+            '/3) | Governance (' +
+            s.catCounts.governance +
+            '/3)',
+          '',
+          '## Checklist Details',
+          '',
+        ];
+
+        let lastCat = '';
+        ITEMS.forEach(function (item) {
+          if (item.categoryLabel !== lastCat) {
+            lastCat = item.categoryLabel;
+            lines.push('### ' + lastCat);
+          }
+          const mark = checkedMap[item.id] ? 'x' : ' ';
+          lines.push('- [' + mark + '] ' + item.title + ' (' + item.points + ' pts)');
+        });
+
+        if (s.unchecked.length > 0) {
+          lines.push('', '## Recommended Next Actions', '');
+          s.unchecked.forEach(function (item) {
+            lines.push('- **[' + item.priority + ']** ' + item.action);
+          });
+        }
+
+        lines.push(
+          '',
+          '---',
+          'Generated with the free [Confluence Rovo Rollout Readiness Checklist](https://mkerciku.github.io/confluence-rovo-guard-docs/checklist.html) by **AI Readiness, Stale Docs & Secret Guard for Confluence** (100% Runs on Atlassian · Zero External Egress).'
+        );
+
+        return lines.join('\n');
+      }
+
+      function showCopyMessage(text) {
+        const el = document.getElementById('copy-feedback');
+        el.textContent = text;
+        window.setTimeout(function () {
+          if (el.textContent === text) el.textContent = '';
+        }, 3000);
+      }
+
+      function copyMarkdown() {
+        const markdown = buildMarkdownReport();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(markdown)
+            .then(function () {
+              showCopyMessage('Copied Markdown report to clipboard!');
+            })
+            .catch(function () {
+              fallbackCopy(markdown);
+            });
+        } else {
+          fallbackCopy(markdown);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showCopyMessage('Copied Markdown report to clipboard!');
+        } catch (e) {
+          showCopyMessage('Unable to copy automatically — please allow clipboard access.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('checklist-container').addEventListener('change', function (e) {
+        const target = e.target;
+        if (!target || !target.dataset || !target.dataset.check) return;
+        checkedMap[target.dataset.check] = Boolean(target.checked);
+        saveState(checkedMap);
+        render();
+      });
+
+      document.getElementById('btn-copy-md').addEventListener('click', copyMarkdown);
+
+      document.getElementById('btn-check-all').addEventListener('click', function () {
+        ITEMS.forEach(function (item) {
+          checkedMap[item.id] = true;
+        });
+        saveState(checkedMap);
+        render();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        checkedMap = {};
+        saveState(checkedMap);
+        render();
+        showCopyMessage('Checklist reset.');
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

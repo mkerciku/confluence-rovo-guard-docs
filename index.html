@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Confluence AI/Rovo Readiness &amp; Stale-Doc Guard — Documentation &amp; Trust Hub</title>
+  <title>AI Readiness, Stale Docs &amp; Secret Guard for Confluence — Zero-Egress Atlassian Forge App</title>
+  <meta
+    name="description"
+    content="Stop Atlassian Rovo from surfacing stale runbooks and leaked secrets. Deterministic 0-100 AI Readiness scoring, 26+ secret &amp; PII detectors, bulk cleanup, and SOC 2/ISO 27001 audit export — 100% Runs on Atlassian with zero external egress."
+  />
+  <meta property="og:title" content="AI Readiness, Stale Docs &amp; Secret Guard for Confluence" />
+  <meta
+    property="og:description"
+    content="Audit Confluence Cloud spaces for Rovo AI readiness, stale pages, and leaked credentials or PII without data ever leaving Atlassian Cloud."
+  />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="app-icon-512.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,14 +21,15 @@
   <header>
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <img src="app-icon-512.png" alt="Confluence Rovo Guard Icon" />
+        <img src="app-icon-512.png" alt="AI Readiness, Stale Docs &amp; Secret Guard App Icon" />
         <div>
-          <p class="brand-title">Confluence AI/Rovo Readiness Guard</p>
-          <p class="brand-sub">Runs on Atlassian &middot; Zero External Egress</p>
+          <p class="brand-title">AI Readiness, Stale Docs &amp; Secret Guard</p>
+          <p class="brand-sub">for Confluence Cloud &middot; Runs on Atlassian &middot; Zero External Egress</p>
         </div>
       </a>
-      <nav>
+      <nav aria-label="Primary navigation">
         <a class="active" href="index.html">Overview</a>
+        <a href="checklist.html">Rovo Checklist</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms-of-service.html">Terms of Service</a>
         <a href="support.html">Support &amp; Security</a>
@@ -26,64 +37,525 @@
     </div>
   </header>
 
-  <main>
-    <section class="card">
+  <main class="wide">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Product overview">
       <div class="badge-row">
         <span class="badge badge-green">Runs on Atlassian</span>
         <span class="badge badge-blue">Zero External Egress</span>
-        <span class="badge badge-blue">Forge Native UI Kit 2</span>
-        <span class="badge badge-blue">Built-In Rovo Agent</span>
+        <span class="badge badge-blue">Free &le; 10 Users &middot; 30-Day Trial</span>
+        <span class="badge badge-purple">Built-In Rovo Agent</span>
       </div>
-      <h1>Prepare Confluence Cloud for Atlassian Rovo — Without Data Ever Leaving Atlassian</h1>
-      <p>
-        <strong>Confluence AI/Rovo Readiness &amp; Stale-Doc Guard</strong> audits Confluence Cloud spaces for
-        <strong>AI readiness</strong>, <strong>stale or unowned pages</strong>, and <strong>leaked credentials or PII</strong>.
-        Built 100% on Atlassian Forge with zero external servers, zero third-party LLM calls, and strictly redacted findings,
-        your documentation never leaves your Atlassian Cloud perimeter.
+
+      <h1>Stop Atlassian Rovo from Surfacing Stale Runbooks &amp; Leaked Secrets</h1>
+      <p class="hero-lead">
+        <strong>AI Readiness, Stale Docs &amp; Secret Guard for Confluence</strong> audits your Confluence Cloud spaces with
+        deterministic <strong>0&ndash;100 AI Readiness scoring</strong>, <strong>26+ secret &amp; PII detectors</strong> (strictly redacted-only storage),
+        one-click bulk cleanup, page byline recertification, and SOC 2 / ISO 27001 audit exports &mdash; executing
+        <strong>100% inside Atlassian Cloud</strong> with zero external servers or third-party AI calls.
       </p>
 
-      <div class="grid">
-        <div class="feature-box">
-          <h3>AI Readiness Score (0–100)</h3>
-          <p>Deterministic Green / Amber / Red scoring across freshness, owner health, secret/PII hygiene, and document structure.</p>
-        </div>
-        <div class="feature-box">
-          <h3>26+ Secret &amp; PII Rules (Redacted)</h3>
-          <p>Detects AWS, GitHub, Stripe, OpenAI, Anthropic, Slack, PEM keys, DB URIs, IBANs, SSNs, and Luhn cards — storing only masked previews.</p>
-        </div>
-        <div class="feature-box">
-          <h3>User-Scoped RBAC &amp; Bulk Cleanup</h3>
-          <p>Apply <code>rovo-verified</code> / <code>needs-review</code> / <code>ai-excluded</code> labels, archive obsolete pages, notify owners, and recertify pages via <code>asUser()</code> permissions.</p>
-        </div>
-        <div class="feature-box">
-          <h3>Built-In Rovo Guard Auditor</h3>
-          <p>Ask Rovo Agent directly: <em>"Which pages have expired certifications?"</em> or <em>"List pages with secret or PII risks"</em> with zero raw-secret exposure.</p>
-        </div>
-        <div class="feature-box">
-          <h3>Incremental Watermark Scanning</h3>
-          <p>Scheduled daily scans and async Forge queues scan only pages updated since the last CQL <code>lastModified</code> watermark across global spaces.</p>
-        </div>
-        <div class="feature-box">
-          <h3>SOC 2 / ISO 27001 Exports</h3>
-          <p>Generate full, non-truncated, copyable CSV (OWASP formula-safe) and JSON compliance posture reports with recertification audit history.</p>
-        </div>
+      <div class="cta-row">
+        <a
+          class="btn btn-primary"
+          href="mailto:mariuskercikus@gmail.com?subject=Early%20Access%20-%20AI%20Readiness%20%26%20Secret%20Guard%20for%20Confluence&amp;body=Hi%2C%0A%0AWe%27d%20like%20to%20try%20AI%20Readiness%2C%20Stale%20Docs%20%26%20Secret%20Guard%20for%20Confluence%20via%20the%20direct%20Forge%20install%20link.%0A%0AConfluence%20Cloud%20site%20(optional)%3A%20%0AApproximate%20team%20size%3A%20%0APrimary%20goal%20(Rovo%20rollout%20%2F%20SOC%202%20%2F%20stale%20cleanup)%3A%20"
+        >
+          Request Free Early Access / Beta Install Link
+        </a>
+        <a class="btn btn-secondary" href="checklist.html">
+          Run Free Rovo Readiness Checklist &rarr;
+        </a>
       </div>
 
-      <h2>Quick Links for Security &amp; Marketplace Reviewers</h2>
-      <ul>
-        <li><a href="privacy-policy.html">Privacy Policy (Zero-Egress / Runs on Atlassian)</a></li>
-        <li><a href="terms-of-service.html">Terms of Service (EULA)</a></li>
-        <li><a href="support.html">Support Channels, Response SLAs &amp; Data Deletion Guide</a></li>
-        <li><strong>Contact Support &amp; Security:</strong> <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a></li>
-      </ul>
+      <div class="status-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Currently in Atlassian Marketplace review &mdash; direct Forge install link available today for beta teams &amp; design partners.</span>
+      </div>
+
+      <div class="proof-strip">
+        <div class="proof-item">
+          <div class="proof-value">0</div>
+          <div class="proof-label">External servers or egress domains</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-value">26+</div>
+          <div class="proof-label">Deterministic secret &amp; PII rules</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-value">0 Raw</div>
+          <div class="proof-label">Secrets stored, logged, or exported</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-value">12 Scopes</div>
+          <div class="proof-label">Minimal Confluence + Forge KVS only</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshot Showcase -->
+    <section class="section-block" aria-labelledby="showcase-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Live Product Walkthrough</span>
+        <h2 id="showcase-heading" class="section-title">Native Forge UI Kit 2 Inside Confluence Cloud</h2>
+        <p class="section-desc">
+          Explore every view of the Space AI Hygiene Dashboard, Redacted Secret &amp; PII Inspector, Page Byline Recertification Popup, and SOC 2 / ISO 27001 Compliance Export. Click any screenshot to expand fullscreen.
+        </p>
+      </div>
+
+      <div class="showcase-card">
+        <div class="showcase-tabs" role="tablist" aria-label="Product screenshots">
+          <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-shot="0">
+            <span class="showcase-tab-num">01 &middot; Space Dashboard</span>
+            <span class="showcase-tab-title">AI Hygiene Dashboard &amp; Bulk Cleanup</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-shot="1">
+            <span class="showcase-tab-num">02 &middot; Secret &amp; PII Audit</span>
+            <span class="showcase-tab-title">Redacted Findings Inspector (Zero Raw Storage)</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-shot="2">
+            <span class="showcase-tab-num">03 &middot; Page Byline</span>
+            <span class="showcase-tab-title">Trust Banner &amp; One-Click Recertification</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-shot="3">
+            <span class="showcase-tab-num">04 &middot; Policy &amp; Audit</span>
+            <span class="showcase-tab-title">Policy Templates &amp; CSV / JSON Export</span>
+          </button>
+        </div>
+
+        <div class="showcase-stage">
+          <div class="showcase-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span class="chrome-dot"></span>
+              <span class="chrome-dot"></span>
+              <span class="chrome-dot"></span>
+            </div>
+            <div class="showcase-url" id="showcase-url">your-site.atlassian.net/wiki/spaces/ENG/apps/rovo-guard</div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-expand-shot">Expand Fullscreen</button>
+          </div>
+          <button type="button" class="showcase-img-btn" id="btn-img-zoom" aria-label="Open screenshot in fullscreen lightbox">
+            <img
+              id="showcase-img"
+              src="screenshots/01-space-dashboard-overview.png"
+              alt="Space AI Hygiene Dashboard showing AI Readiness Score, KPI cards, flagged pages table, and bulk remediation controls"
+              width="1840"
+              height="900"
+            />
+          </button>
+          <div class="showcase-footer">
+            <div>
+              <p class="showcase-caption-title" id="showcase-caption-title">Space AI Hygiene Dashboard &amp; Bulk Remediation</p>
+              <p class="showcase-caption-text" id="showcase-caption-text">
+                Track space-level AI Readiness (0&ndash;100), % Verified, % Stale, % Secret/PII Risk, and % Excluded. Filter flagged pages and apply labels, archive obsolete docs, or notify owners in bulk.
+              </p>
+            </div>
+            <span class="badge badge-green">1840 &times; 900 &middot; Native UI Kit 2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Pillars -->
+    <section class="section-block" aria-labelledby="pillars-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Built for Rovo Rollouts &amp; Security Audits</span>
+        <h2 id="pillars-heading" class="section-title">Four Pillars of Confluence AI Hygiene</h2>
+        <p class="section-desc">
+          Engineered specifically to clear enterprise security review in minutes while eliminating AI knowledge rot before your teams rely on Atlassian Rovo.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon pillar-icon--blue" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M12 12l5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3>1. Deterministic AI Readiness Score (0&ndash;100)</h3>
+          <p>
+            Every Confluence page receives a transparent Green, Amber, or Red score with itemized deductions &mdash; zero black-box AI guesses or external LLM calls.
+          </p>
+          <ul class="pillar-list">
+            <li>Freshness vs. space-specific thresholds (60d / 90d / 180d presets)</li>
+            <li>Ownership health (active, inactive, deactivated, or missing owners)</li>
+            <li>Structure checks: empty stubs, duplicate titles, broken/localhost links, old Jira mentions</li>
+            <li>Hard-fail protection: pages with critical secret leaks can never score Green</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon pillar-icon--red" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="16" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <h3>2. 26+ Secret &amp; PII Detectors (Zero Raw Storage)</h3>
+          <p>
+            High-precision regex, Shannon entropy analysis, and checksum validation catch credentials and regulated PII hidden inside code blocks, tables, and old runbooks.
+          </p>
+          <ul class="pillar-list">
+            <li>Cloud &amp; SaaS keys: AWS, GitHub, GitLab, Stripe, OpenAI, Anthropic, Slack, GCP, Azure, SendGrid, Twilio</li>
+            <li>Infrastructure: PEM private keys, Postgres/MySQL/Mongo credential URIs, JWTs, Bearer/Basic headers</li>
+            <li>Validated PII: ISO 13616 mod-97 IBANs, SSA-validated US SSNs, Luhn payment cards</li>
+            <li>Two-pass redaction masks every match (e.g., <code>AKIA****L3TZ</code>) before storage or UI display</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon pillar-icon--purple" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>3. Built-In Rovo Guard Auditor Agent</h3>
+          <p>
+            Query your space hygiene posture directly inside Atlassian Rovo using 4 strictly zero-egress Forge Actions with allowlist-projected redacted outputs.
+          </p>
+          <ul class="pillar-list">
+            <li><em>&ldquo;Which pages in ENG have expired certifications?&rdquo;</em></li>
+            <li><em>&ldquo;List pages with secret or PII risks&rdquo;</em> (redacted previews only)</li>
+            <li><em>&ldquo;Run an incremental AI readiness scan on this space&rdquo;</em></li>
+            <li><em>&ldquo;Recommend a prioritized cleanup plan for Engineering&rdquo;</em> (read-only &amp; safe)</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon pillar-icon--green" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L4.5 5.6V11.3C4.5 16.2 7.7 20.6 12 22C16.3 20.6 19.5 16.2 19.5 11.3V5.6L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>4. Enterprise Security by Design</h3>
+          <p>
+            Architected from day one for strict CISOs, SOC 2 / ISO 27001 auditors, and regulated EU / US organizations running Confluence Cloud.
+          </p>
+          <ul class="pillar-list">
+            <li><strong>Runs on Atlassian:</strong> Strictly zero <code>permissions.external</code> &mdash; no outbound network egress</li>
+            <li><strong>User-Scoped RBAC:</strong> All edits, labels, archives, and policy changes execute via <code>asUser()</code></li>
+            <li><strong>GDPR Automated Sync:</strong> Daily Atlassian Personal Data Reporting API (<code>privacy.reportPersonalData</code>)</li>
+            <li><strong>Native Data Residency:</strong> Forge KVS &amp; Confluence Content Properties automatically inherit your site region</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works (3-Step Strip) -->
+    <section class="section-block" aria-labelledby="how-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Zero External Infrastructure</span>
+        <h2 id="how-heading" class="section-title">From Install to Audit-Ready Space in 3 Steps</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Install in 60 Seconds</h3>
+          <p>
+            Install directly onto Confluence Cloud with 12 minimal granular scopes. No AWS accounts, no external webhooks, no third-party API keys, and no data-export DPA delays.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Run Incremental Space Scan</h3>
+          <p>
+            Open <strong>Apps &rarr; AI &amp; Rovo Guard</strong> in any space and run your baseline scan. Subsequent manual and daily scheduled scans use CQL <code>lastModified</code> watermarks and async Forge queues so only modified pages are rescanned.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Remediate in Bulk &amp; Export Audit Report</h3>
+          <p>
+            Apply <code>rovo-verified</code>, <code>needs-review</code>, or <code>ai-excluded</code> labels, archive obsolete pages, notify owners, recertify right from the Page Byline, and export full OWASP formula-safe CSV or JSON audit reports.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing -->
+    <section class="section-block" id="pricing" aria-labelledby="pricing-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Paid via Atlassian Marketplace</span>
+        <h2 id="pricing-heading" class="section-title">Simple, Predictable Confluence Cloud Pricing</h2>
+        <p class="section-desc">
+          Free forever for small teams (&le; 10 users), 30-day free trial for every organization, and consolidated billing directly through Atlassian Marketplace.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Starter / Small Teams</div>
+          <div class="price-amount">$0 <span class="price-unit">/ month</span></div>
+          <p class="price-sub">Free forever for teams up to <strong>10 Confluence users</strong>.</p>
+          <ul class="price-features">
+            <li>Full Space AI Hygiene Dashboard</li>
+            <li>All 26+ deterministic secret &amp; PII rules</li>
+            <li>Page Byline trust badge &amp; recertification</li>
+            <li>Built-in Rovo Guard Auditor Agent</li>
+            <li>Full CSV &amp; JSON compliance exports</li>
+          </ul>
+          <a
+            class="btn btn-secondary"
+            href="mailto:mariuskercikus@gmail.com?subject=Beta%20Install%20Link%20(Free%20Tier%20%E2%89%A410%20Users)%20-%20AI%20Readiness%20%26%20Secret%20Guard"
+          >
+            Request Free Install Link
+          </a>
+        </div>
+
+        <div class="price-card price-card--featured">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="price-tier">Growing Teams (11&ndash;100 Users)</span>
+            <span class="badge badge-blue">30-Day Free Trial</span>
+          </div>
+          <div class="price-amount">~$1.25 <span class="price-unit">/ user / mo</span></div>
+          <p class="price-sub">Example: 50-person team &approx; <strong>$60/mo</strong> &middot; 100-person team &approx; <strong>$110/mo</strong>.</p>
+          <ul class="price-features">
+            <li>Everything in Starter across unlimited global spaces</li>
+            <li>Scheduled daily watermark incremental scans</li>
+            <li>Space policy templates (Engineering, HR, Meeting Notes, SOC 2)</li>
+            <li>User-scoped <code>asUser()</code> RBAC &amp; immutable audit log</li>
+            <li>Automated daily GDPR Personal Data Reporting API sync</li>
+          </ul>
+          <a
+            class="btn btn-primary"
+            href="mailto:mariuskercikus@gmail.com?subject=Early%20Access%20Trial%20-%20AI%20Readiness%20%26%20Secret%20Guard%20for%20Confluence"
+          >
+            Request Early Access Trial
+          </a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tier">Enterprise &amp; Solution Partners</div>
+          <div class="price-amount">Volume <span class="price-unit">tiered</span></div>
+          <p class="price-sub">Automatic per-seat volume discounts for 101+ users via Atlassian Marketplace.</p>
+          <ul class="price-features">
+            <li>Atlassian Solution Partner reselling &amp; discounts supported</li>
+            <li>100% Runs on Atlassian zero-egress security architecture</li>
+            <li>Native Atlassian Data Residency &amp; tenant isolation</li>
+            <li>SOC 2 / ISO 27001 scope &amp; privacy review packet included</li>
+            <li>Priority onboarding for Data Center &rarr; Cloud migrations</li>
+          </ul>
+          <a
+            class="btn btn-secondary"
+            href="mailto:mariuskercikus@gmail.com?subject=Enterprise%20%2F%20Solution%20Partner%20Inquiry%20-%20AI%20Readiness%20%26%20Secret%20Guard"
+          >
+            Contact Partner &amp; Security Team
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CISO / Security FAQ Accordion -->
+    <section class="section-block" id="security-faq" aria-labelledby="faq-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Security Review Ready</span>
+        <h2 id="faq-heading" class="section-title">CISO &amp; Enterprise Security FAQ</h2>
+        <p class="section-desc">
+          Built to answer every standard vendor security questionnaire up front &mdash; review our full <a href="privacy-policy.html">Privacy Policy</a> and <a href="support.html">Support &amp; Security Disclosure</a> anytime.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do any Confluence pages, metadata, or detected secrets ever leave Atlassian Cloud?</summary>
+          <div class="faq-answer">
+            <p>
+              <strong>No.</strong> The app qualifies for Atlassian&rsquo;s <strong>Runs on Atlassian</strong> program and declares strictly <strong>zero <code>permissions.external</code></strong> entries in <code>manifest.yml</code>. There are no external backend servers, no third-party databases, no outbound webhooks, and no third-party LLM API calls. Every scan, scoring rule, and export executes inside Atlassian Forge.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are detected API keys, passwords, or PII ever stored in plaintext?</summary>
+          <div class="faq-answer">
+            <p>
+              <strong>Never.</strong> Page bodies (ADF JSON) are inspected solely in memory during Forge execution and are never persisted. Whenever a secret or PII pattern matches, two-pass per-line redaction masks the token and any sibling secrets on the same line (e.g., <code>AKIA****L3TZ</code> or <code>[REDACTED:PEM_PRIVATE_KEY]</code>) before anything is written to Forge KVS, displayed in UI Kit 2, returned to the Rovo Agent, or exported to CSV/JSON.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How are permissions enforced? Can a read-only Confluence viewer archive pages or change space policies?</summary>
+          <div class="faq-answer">
+            <p>
+              <strong>No.</strong> Every user-initiated mutation (applying/removing labels, archiving pages, posting review comments, recertifying pages, and saving space policies) checks effective Confluence permissions and executes under the calling user&rsquo;s own identity via <code>api.asUser()</code>, with audit actor identity bound strictly server-side from <code>req.context.accountId</code>. Read-only viewers see read-only controls and receive <code>FORBIDDEN</code> on write attempts. Only 12 minimal scopes (<code>storage:app</code> + 11 Confluence granular scopes, zero Jira scopes) are requested.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does the app comply with GDPR account erasure and Atlassian profile updates?</summary>
+          <div class="faq-answer">
+            <p>
+              Because governance scores, certifications, and audit logs persist Atlassian <code>accountId</code> references inside Forge KVS, the daily scheduled trigger calls Atlassian&rsquo;s native <strong>Personal Data Reporting API</strong> (<code>@forge/api</code> <code>privacy.reportPersonalData</code>, batched at &le; 90 accounts with zero external egress). Closed/erased accounts are permanently anonymized (<code>deleted-user</code> / <code>Former User</code>) across all records and audit chunks, and updated profiles have cached display names cleared automatically.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where is data stored, and how does Atlassian Data Residency &amp; uninstall deletion work?</summary>
+          <div class="faq-answer">
+            <p>
+              All application state lives inside Atlassian-managed <strong>Forge Key-Value Store (<code>@forge/kvs</code>)</strong> and native <strong>Confluence Content Properties</strong>. Data residency and tenant isolation automatically follow your host Confluence Cloud site&rsquo;s Atlassian Data Residency configuration. Uninstalling the app invokes Atlassian&rsquo;s native Forge storage cleanup lifecycle immediately.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final Conversion CTA -->
+    <section class="cta-banner" aria-label="Get started">
+      <div>
+        <h2>Ready to Clean Up Confluence Before Turning On Rovo?</h2>
+        <p>
+          Start with our free interactive 12-point Rovo Readiness Checklist or request a direct Forge beta install link for your Confluence Cloud site today.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a
+          class="btn btn-white"
+          href="mailto:mariuskercikus@gmail.com?subject=Early%20Access%20-%20AI%20Readiness%20%26%20Secret%20Guard%20for%20Confluence"
+        >
+          Request Beta Install Link
+        </a>
+        <a class="btn btn-outline-white" href="checklist.html">
+          Open Rovo Checklist
+        </a>
+      </div>
     </section>
   </main>
 
+  <!-- Pure Vanilla JS Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">Screenshot Preview</strong>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-prev">&larr; Prev</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-next">Next &rarr;</button>
+          <button type="button" class="btn btn-primary btn-sm" id="lb-close">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="screenshots/01-space-dashboard-overview.png" alt="Expanded product screenshot" />
+      </div>
+    </div>
+  </div>
+
   <footer>
-    &copy; 2026 Confluence AI/Rovo Readiness &amp; Stale-Doc Guard &middot;
+    &copy; 2026 AI Readiness, Stale Docs &amp; Secret Guard for Confluence &middot;
+    <a href="checklist.html">Rovo Readiness Checklist</a> &middot;
     <a href="privacy-policy.html">Privacy Policy</a> &middot;
     <a href="terms-of-service.html">Terms of Service</a> &middot;
-    <a href="support.html">Support</a>
+    <a href="support.html">Support &amp; Security</a> &middot;
+    <a href="mailto:mariuskercikus@gmail.com">mariuskercikus@gmail.com</a>
   </footer>
+
+  <script>
+    (function () {
+      const shots = [
+        {
+          src: 'screenshots/01-space-dashboard-overview.png',
+          alt: 'Space AI Hygiene Dashboard showing AI Readiness Score, KPI cards, flagged pages table, and bulk remediation toolbar',
+          url: 'your-site.atlassian.net/wiki/spaces/ENG/apps/rovo-guard',
+          title: 'Space AI Hygiene Dashboard & Bulk Remediation',
+          caption: 'Track space-level AI Readiness (0–100), % Verified, % Stale, % Secret/PII Risk, and % Excluded. Filter flagged pages and apply labels, archive obsolete docs, or notify owners in bulk.',
+        },
+        {
+          src: 'screenshots/02-secret-pii-findings.png',
+          alt: 'Redacted Secret and PII Findings Inspector modal displaying masked AWS, GitHub, Stripe, OpenAI, Slack, and PEM private key findings with zero raw secrets',
+          url: 'your-site.atlassian.net/wiki/spaces/ENG/apps/rovo-guard#findings',
+          title: 'Redacted Secret & PII Inspector (26+ Rules, Zero Raw Storage)',
+          caption: 'Inspect exact line numbers, ADF context (code blocks & tables), severity badges, and strictly redacted token snippets like AKIA****L3TZ — raw secrets are never persisted or displayed.',
+        },
+        {
+          src: 'screenshots/03-page-byline-recertification.png',
+          alt: 'Confluence Page Byline popup showing Verified for AI trust banner, score breakdown, structural issues, and one-click Re-certify Page form',
+          url: 'your-site.atlassian.net/wiki/spaces/ENG/pages/engineering-onboarding-guide',
+          title: 'Page Byline Trust Banner & One-Click Recertification',
+          caption: 'Surface immediate trust status right beneath the Confluence page title ("Verified for AI · expires in 8d") and let authorized editors recertify pages in one click with a custom TTL and reviewer note.',
+        },
+        {
+          src: 'screenshots/04-policy-and-compliance-export.png',
+          alt: 'Space Policy templates and SOC 2 / ISO 27001 CSV and JSON Compliance Audit Export panel with immutable audit trail',
+          url: 'your-site.atlassian.net/wiki/spaces/ENG/apps/rovo-guard#compliance',
+          title: 'Space Policy Templates & SOC 2 / ISO 27001 CSV / JSON Export',
+          caption: 'Switch between Engineering Runbooks (90d), HR Policies (180d), Meeting Notes (60d), or Security & Compliance templates and export full, formula-safe CSV or structured JSON audit reports.',
+        },
+      ];
+
+      let currentIndex = 0;
+
+      const tabs = Array.from(document.querySelectorAll('.showcase-tab'));
+      const imgEl = document.getElementById('showcase-img');
+      const urlEl = document.getElementById('showcase-url');
+      const titleEl = document.getElementById('showcase-caption-title');
+      const captionEl = document.getElementById('showcase-caption-text');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTitle = document.getElementById('lightbox-title');
+
+      function renderShot(index) {
+        currentIndex = (index + shots.length) % shots.length;
+        const shot = shots[currentIndex];
+        imgEl.src = shot.src;
+        imgEl.alt = shot.alt;
+        urlEl.textContent = shot.url;
+        titleEl.textContent = shot.title;
+        captionEl.textContent = shot.caption;
+        lbImg.src = shot.src;
+        lbImg.alt = shot.alt;
+        lbTitle.textContent = (currentIndex + 1) + ' / ' + shots.length + ' — ' + shot.title;
+
+        tabs.forEach(function (tab, i) {
+          const isActive = i === currentIndex;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+      }
+
+      function openLightbox() {
+        renderShot(currentIndex);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderShot(Number(tab.getAttribute('data-shot') || 0));
+        });
+      });
+
+      document.getElementById('btn-expand-shot').addEventListener('click', openLightbox);
+      document.getElementById('btn-img-zoom').addEventListener('click', openLightbox);
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      document.getElementById('lb-prev').addEventListener('click', function () {
+        renderShot(currentIndex - 1);
+      });
+      document.getElementById('lb-next').addEventListener('click', function () {
+        renderShot(currentIndex + 1);
+      });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderShot(currentIndex - 1);
+        if (e.key === 'ArrowRight') renderShot(currentIndex + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
